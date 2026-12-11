@@ -1,356 +1,198 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#101827">
-<title>Shorts AI Studio 3.0</title>
+<title>Shorts AI Studio 4.0</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;padding:16px;background:#101827;color:#f8fafc;font-family:Arial,sans-serif}
-.app{max-width:720px;margin:auto}
-header{text-align:center;padding:20px 5px}
-header h1{color:#60a5fa;margin:8px 0}
-header p,.muted{color:#94a3b8;font-size:12px}
-.tag{background:#183b62;color:#93c5fd;border-radius:20px;padding:7px 12px;font-size:11px}
-.card{background:#1e293b;border:1px solid #334155;border-radius:13px;padding:16px;margin:14px 0}
-h2{font-size:17px;color:#93c5fd;margin:0 0 14px}
-h3{font-size:14px;color:#bfdbfe}
-label{display:block;font-size:13px;margin:13px 0 6px;color:#cbd5e1}
+*{box-sizing:border-box}body{margin:0;padding:14px;background:#101827;color:#f8fafc;font-family:Arial,sans-serif}
+.app{max-width:760px;margin:auto}header{text-align:center;padding:18px 5px}
+header h1{color:#60a5fa;margin:10px 0}header p,.muted,small{color:#94a3b8;font-size:12px}
+.tag{display:inline-block;background:#183b62;color:#bfdbfe;border-radius:20px;padding:7px 12px;font-size:11px}
+.card{background:#1e293b;border:1px solid #334155;border-radius:13px;padding:15px;margin:13px 0}
+h2{font-size:17px;color:#93c5fd;margin:0 0 12px}h3{font-size:14px;color:#bfdbfe}
+label{display:block;font-size:13px;margin:12px 0 6px;color:#cbd5e1}
 input,select,textarea{width:100%;padding:12px;background:#0f172a;color:white;border:1px solid #475569;border-radius:8px;font-size:14px}
-textarea{min-height:65px}
-button{width:100%;border:0;border-radius:9px;padding:13px;margin-top:12px;font-weight:bold;color:white;background:#2563eb}
-.green{background:#0f766e}
-.purple{background:#7c3aed}
-.gray{background:#334155}
-.output{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.7;font-size:13px;color:#e2e8f0}
+textarea{min-height:95px;resize:vertical;line-height:1.5}
+button{width:100%;;border:0;border-radius:9px;padding:12px;margin-top:10px;font-weight:bold;color:white;background:#2563eb;font-size:14px}
+.green{background:#0f766e}.purple{background:#7c3aed}.gray{background:#334155}.orange{background:#b45309}
+.output{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.65;font-size:13px;color:#e2e8f0}
 .scene{background:#0f172a;padding:12px;border-radius:9px;margin:10px 0;border:1px solid #334155}
-.scene b{color:#60a5fa}
+.scene b{color:#60a5fa}.row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 footer{text-align:center;color:#64748b;font-size:11px;padding:20px}
+@media(max-width:420px){.row{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <div class="app">
-
 <header>
-<span class="tag">CREATOR TOOL V3.0</span>
+<span class="tag">CREATOR TOOL V4.0</span>
 <h1>🎬 SHORTS AI STUDIO</h1>
-<p>Studio produksi cerita YouTube Shorts Indonesia</p>
+<p>Story Import • Auto Scene Split • Subtitle Studio</p>
 </header>
 
 <div class="card">
-<h2>⚙️ PENGATURAN CERITA</h2>
-
-<label>Tema cerita</label>
-<input id="tema" value="Pengorbanan seorang ayah">
-
-<label>Judul video</label>
-<input id="judul" placeholder="Kosongkan untuk judul otomatis">
-
-<label>Nama karakter ayah</label>
-<input id="ayah" value="Pak Budi">
-
-<label>Nama karakter anak</label>
-<input id="anak" value="Andi">
-
-<label>Deskripsi karakter ayah</label>
-<textarea id="deskripsiAyah">Pria Indonesia berusia sekitar 45 tahun, rambut hitam pendek, wajah sederhana, pakaian pekerja harian.</textarea>
-
-<label>Deskripsi karakter anak</label>
-<textarea id="deskripsiAnak">Anak laki-laki Indonesia berusia sekitar 12 tahun, rambut hitam pendek, wajah polos dan ekspresif.</textarea>
-
-<label>Konflik cerita</label>
-<select id="konflik">
-<option>Ayah menyembunyikan kesulitan hidup</option>
-<option>Ayah bekerja keras demi pendidikan anak</option>
-<option>Anak salah memahami pengorbanan ayah</option>
-<option>Ayah jarang memiliki waktu bersama anak</option>
-<option>Anak baru menyadari perjuangan ayah saat dewasa</option>
-</select>
-
-<label>Jenis ending</label>
-<select id="ending">
-<option>Emosional dan menyentuh hati</option>
-<option>Kejutan yang mengharukan</option>
-<option>Bahagia dan penuh harapan</option>
-<option>Penuh pesan moral</option>
-</select>
-
-<label>Durasi video</label>
-<select id="durasi">
-<option value="60">60 detik</option>
-<option value="45">45 detik</option>
-<option value="30">30 detik</option>
-</select>
-
-<label>Jumlah adegan</label>
-<select id="jumlah">
-<option value="5">5 adegan</option>
-<option value="4">4 adegan</option>
-<option value="6">6 adegan</option>
-</select>
-
-<button onclick="buatCerita()">✨ GENERATE CERITA</button>
-<button class="purple" onclick="buatPrompt()">🤖 BUAT PROMPT CHATGPT</button>
+<h2>⚙️ 1. PENGATURAN PROYEK</h2>
+<label>Tema cerita</label><input id="tema" value="Pengorbanan seorang ayah">
+<label>Judul video</label><input id="judul" placeholder="Contoh: Ayah Selalu Bilang Sudah Makan">
+<label>Nama karakter utama</label><input id="tokoh" value="Pak Budi">
+<label>Nama karakter kedua</label><input id="tokoh2" value="Andi">
+<label>Deskripsi karakter utama</label><textarea id="deskripsi">Pria Indonesia sekitar 45 tahun, rambut hitam pendek, wajah sederhana, pakaian pekerja harian.</textarea>
+<label>Gaya visual</label>
+<select id="gaya"><option>Cinematic emotional storytelling, ultra realistic, film Indonesia</option><option>Realistic documentary photography, natural lighting</option><option>3D animated family film, warm cinematic lighting</option></select>
+<label>Durasi target</label><select id="durasi"><option value="60">60 detik</option><option value="45">45 detik</option><option value="30">30 detik</option></select>
+<label>Jumlah adegan</label><select id="jumlah"><option value="5">5 adegan</option><option value="4">4 adegan</option><option value="6">6 adegan</option></select>
+<button onclick="buatPrompt()">🤖 BUAT PROMPT CHATGPT</button>
+<div id="prompt" class="output muted">Prompt ChatGPT akan tampil di sini.</div>
+<button class="purple" onclick="salin('prompt')">SALIN PROMPT CHATGPT</button>
 </div>
 
 <div class="card">
-<h2>📖 1. JUDUL DAN NASKAH</h2>
-<div id="naskah" class="output">Hasil akan muncul di sini.</div>
-<button class="green" onclick="salin('naskah')">SALIN NASKAH</button>
+<h2>📥 2. STORY IMPORT</h2>
+<p class="muted">Tempel naskah atau cerita dari ChatGPT. Aplikasi akan membaginya menjadi adegan berdasarkan kalimat.</p>
+<label>Tempel judul dan naskah cerita</label>
+<textarea id="cerita" placeholder="Tempel cerita lengkap di sini..."></textarea>
+<button class="purple" onclick="generateCerita()">✨ GENERATE CERITA OTOMATIS</button>
+<div class="row">
+<button class="green" onclick="pecahCerita()">✂️ PECAH JADI ADEGAN</button>
+<button class="gray" onclick="isiContoh()">ISI CONTOH CERITA</button>
+</div>
+<label>Jumlah adegan yang diinginkan</label>
+<select id="jumlahImport"><option value="5">5 adegan</option><option value="4">4 adegan</option><option value="6">6 adegan</option></select>
+<div id="status" class="muted">Belum ada cerita yang diproses.</div>
 </div>
 
 <div class="card">
-<h2>🎞️ 2. STORYBOARD</h2>
+<h2>🎞️ 3. STORYBOARD & EDIT ADEGAN</h2>
 <div id="storyboard" class="output">Storyboard akan muncul di sini.</div>
 <button class="green" onclick="salin('storyboard')">SALIN STORYBOARD</button>
 </div>
 
 <div class="card">
-<h2>🎨 3. PROMPT GAMBAR AI</h2>
-<div id="visual" class="output">Prompt gambar akan muncul di sini.</div>
-<button class="green" onclick="salin('visual')">SALIN PROMPT GAMBAR</button>
+<h2>💬 4. SUBTITLE STUDIO</h2>
+<p class="muted">Subtitle dibuat dari teks tiap adegan. Kamu bisa mengeditnya sebelum menyalin.</p>
+<div id="subtitleEditor"><p class="muted">Proses cerita terlebih dahulu.</p></div>
+<button class="green" onclick="buatSubtitle()">🔄 PERBARUI SUBTITLE</button>
+<button class="purple" onclick="salinSubtitle()">SALIN SEMUA SUBTITLE</button>
+<div id="subtitle" class="output"></div>
 </div>
 
 <div class="card">
-<h2>🎙️ 4. NARASI SUARA</h2>
+<h2>🎨 5. PROMPT VISUAL AI</h2>
+<div id="visual" class="output">Prompt gambar akan muncul di sini.</div>
+<button class="green" onclick="salin('visual')">SALIN PROMPT VISUAL</button>
+</div>
+
+<div class="card">
+<h2>🎙️ 6. NASKAH NARATOR</h2>
 <div id="narasi" class="output">Narasi akan muncul di sini.</div>
 <button class="green" onclick="salin('narasi')">SALIN NARASI</button>
 </div>
 
 <div class="card">
-<h2>💬 5. SUBTITLE VIDEO</h2>
-<div id="subtitle" class="output">Subtitle akan muncul di sini.</div>
-<button class="green" onclick="salin('subtitle')">SALIN SUBTITLE</button>
-</div>
-
-<div class="card">
-<h2>🤖 6. PROMPT CHATGPT</h2>
-<div id="prompt" class="output">Prompt belum dibuat.</div>
-<button class="purple" onclick="salin('prompt')">SALIN PROMPT CHATGPT</button>
-</div>
-
-<div class="card">
 <h2>📦 7. EKSPOR PROYEK</h2>
 <button class="green" onclick="salinSemua()">SALIN SEMUA HASIL</button>
-<button class="gray" onclick="unduh()">DOWNLOAD PROYEK TXT</button>
-<button class="gray" onclick="resetApp()">RESET HASIL</button>
+<button class="gray" onclick="unduh()">⬇️ DOWNLOAD PROYEK TXT</button>
+<button class="orange" onclick="resetApp()">RESET PROYEK</button>
 </div>
-
-<footer>SHORTS AI STUDIO VERSION 3.0<br>Content Creator Production Tool</footer>
+<footer>SHORTS AI STUDIO VERSION 4.0 • Story Import & Subtitle Studio</footer>
 </div>
 
 <script>
-let hasilLengkap="";
-
-const konflikCerita=[
-[
-"Suatu malam, Andi bertanya apakah ayahnya sudah makan. Pak Budi tersenyum dan menjawab bahwa dirinya sudah makan.",
-"Namun Andi belum memahami bahwa ayahnya sedang berusaha mencukupi kebutuhan keluarga."
-],
-[
-"Pak Budi selalu bekerja keras agar Andi dapat terus bersekolah dan mengejar cita-citanya.",
-"Di tengah kesibukan, Pak Budi tetap berusaha memberikan semangat kepada anaknya."
-],
-[
-"Andi mengira ayahnya tidak peduli karena jarang berada di rumah.",
-"Suatu hari, Andi mulai memahami alasan ayahnya selalu sibuk bekerja."
-],
-[
-"Pak Budi sering melewatkan waktu bermain bersama Andi karena tanggung jawab pekerjaannya.",
-"Meski begitu, ia selalu berusaha menyediakan waktu untuk mendengarkan cerita anaknya."
-],
-[
-"Ketika dewasa, Andi mulai memahami banyak perjuangan ayahnya yang dahulu tidak pernah ia sadari.",
-"Andi menyadari bahwa kasih sayang ayah sering hadir melalui tindakan sederhana."
-]
-];
-
-const endingCerita=[
-"Ketika Andi memahami semuanya, ia mendekati ayahnya dan mengucapkan terima kasih. Pak Budi tersenyum bahagia. Ternyata perhatian sederhana anaknya adalah hadiah yang sangat berarti.",
-"Andi akhirnya mengetahui betapa besar perjuangan ayahnya. Ia memeluk Pak Budi dan berkata bahwa dirinya sangat menyayangi ayah. Hari itu menjadi kenangan yang tidak terlupakan.",
-"Sejak hari itu, Andi lebih menghargai setiap waktu bersama ayahnya. Mereka belajar bahwa kebahagiaan tidak selalu membutuhkan sesuatu yang mahal.",
-"Andi mengerti bahwa cinta seorang ayah tidak selalu diucapkan. Kadang cinta hadir dalam diam, kerja keras, dan pengorbanan. Sayangi ayah selagi masih ada waktu."
-];
-
-let proyek=null;
-
-function ambil(id){
-return document.getElementById(id).value.trim();
-}
-
-function buatCerita(){
-const tema=ambil("tema");
-const ayah=ambil("ayah");
-const anak=ambil("anak");
-if(!tema||!ayah||!anak){
-alert("Lengkapi tema dan nama karakter!");
-return;
-}
-
-const konflik=ambil("konflik");
-const ending=ambil("ending");
-const durasi=Number(ambil("durasi"));
-const jumlah=Number(ambil("jumlah"));
-const gaya="Cinematic emotional storytelling";
-
-const konflikIndex=document.getElementById("konflik").selectedIndex;
-const endingIndex=document.getElementById("ending").selectedIndex;
-
-const judul=ambil("judul")||[
-"Rahasia Pengorbanan Seorang Ayah",
-"Ayah yang Selalu Berjuang",
-"Cinta Ayah dalam Diam",
-"Perjuangan yang Tak Pernah Diceritakan"
-][Math.floor(Math.random()*4)];
-
-const hook=[
-"Pernahkah kamu menyadari bahwa ayah juga memiliki lelah yang tidak pernah ia ceritakan?",
-"Ada perjuangan seorang ayah yang sering kali baru dimengerti anaknya ketika dewasa.",
-"Terkadang, orang yang paling banyak berkorban justru paling sedikit bercerita.",
-"Suatu hari, seorang anak akhirnya memahami arti pengorbanan ayahnya."
-][Math.floor(Math.random()*4)];
-
-const isi=konflikCerita[konflikIndex];
-const penutup=endingCerita[endingIndex];
-
-const adegan=[
-{nama:"HOOK",teks:hook},
-{nama:"PERKENALAN",teks:ayah+" adalah seorang ayah yang berusaha memberikan kehidupan terbaik untuk "+anak+". Setiap hari ia menjalani tanggung jawabnya dengan penuh kesabaran."},
-{nama:"KONFLIK",teks:isi[0]+" "+isi[1]},
-{nama:"KLIMAKS",teks:anak+" mulai menyadari bahwa di balik kesederhanaan keluarga mereka, ada perjuangan besar yang dilakukan "+ayah+"."},
-{nama:"ENDING",teks:penutup},
-{nama:"PESAN MORAL",teks:"Jangan menunggu sampai terlambat untuk menghargai orang tua. Perhatian sederhana bisa menjadi kebahagiaan terbesar bagi mereka."}
-];
-
-let naskah="JUDUL: "+judul+"\nTEMA: "+tema+"\nDURASI: "+durasi+" detik\n\n";
-let board="",visual="",narasi="",subtitle="";
-const interval=durasi/jumlah;
-
-for(let i=0;i<jumlah;i++){
-const a=adegan[i];
-const awal=Math.round(i*interval);
-const akhir=Math.round((i+1)*interval);
-naskah+="ADEGAN "+(i+1)+" - "+a.nama+"\n"+a.teks+"\n\n";
-
-board+="ADEGAN "+(i+1)+" - "+a.nama+"\n";
-board+="Waktu: "+awal+"-"+akhir+" detik\n";
-board+="Aksi: "+a.teks+"\n\n";
-
-visual+="ADEGAN "+(i+1)+"\n";
-visual+="Prompt: "+a.teks+"\n";
-visual+="Karakter ayah: "+ambil("deskripsiAyah")+"\n";
-visual+="Karakter anak: "+ambil("deskripsiAnak")+"\n";
-visual+="Gaya: Ultra realistic, Indonesian cinematic film, natural expression, consistent character appearance, 9:16 vertical composition.\n\n";
-
-narasi+=a.teks+"\n\n";
-subtitle+="["+waktu(awal)+" --> "+waktu(akhir)+"]\n"+a.teks+"\n\n";
-}
-
-naskah+="PESAN MORAL:\nHargai perjuangan orang tua selagi masih ada waktu.\n\n#CeritaAyah #AnakDanAyah #YouTubeShorts";
-
-proyek={judul,naskah,board,visual,narasi,subtitle};
-
-tampilkan("naskah",naskah);
-tampilkan("storyboard",board);
-tampilkan("visual",visual);
-tampilkan("narasi",narasi);
-tampilkan("subtitle",subtitle);
-
-buatPrompt();
-alert("Cerita versi 3.0 berhasil dibuat!");
-}
-
-function waktu(d){
-return "00:"+String(d).padStart(2,"0");
-}
-
-function tampilkan(id,teks){
-document.getElementById(id).textContent=teks;
-}
-
+let scenes=[];
+const $=id=>document.getElementById(id);
 function buatPrompt(){
-const p=
-"Bertindak sebagai penulis skenario profesional YouTube Shorts Indonesia.\n\n"+
-"TEMA: "+ambil("tema")+"\n"+
-"JUDUL: "+ambil("judul")+"\n"+
-"AYAH: "+ambil("ayah")+" - "+ambil("deskripsiAyah")+"\n"+
-"ANAK: "+ambil("anak")+" - "+ambil("deskripsiAnak")+"\n"+
-"KONFLIK: "+ambil("konflik")+"\n"+
-"ENDING: "+ambil("ending")+"\n"+
-"DURASI: "+ambil("durasi")+" detik\n"+
-"JUMLAH ADEGAN: "+ambil("jumlah")+"\n\n"+
-"TUGAS:\n"+
-"1. Buat cerita orisinal dengan hook kuat 3 detik pertama.\n"+
-"2. Gunakan bahasa Indonesia yang alami dan emosional.\n"+
-"3. Buat dialog ayah dan anak yang natural.\n"+
-"4. Jaga konsistensi nama dan penampilan karakter.\n"+
-"5. Bagi cerita menjadi jumlah adegan yang diminta.\n"+
-"6. Berikan estimasi waktu setiap adegan.\n"+
-"7. Buat prompt gambar AI yang berbeda untuk setiap adegan.\n"+
-"8. Pertahankan penampilan karakter yang sama.\n"+
-"9. Buat narasi dan subtitle yang mudah dibaca.\n"+
-"10. Akhiri dengan pesan moral dan ajakan berinteraksi.\n"+
-"Pastikan durasi cerita sesuai permintaan. Jangan meniru karya orang lain.";
-
-tampilkan("prompt",p);
-return p;
+ const p=`Bertindaklah sebagai penulis YouTube Shorts profesional. Buat cerita orisinal berbahasa Indonesia dengan tema: ${$('tema').value}. Judul: ${$('judul').value||'buat judul menarik otomatis'}. Tokoh: ${$('tokoh').value} dan ${$('tokoh2').value}. Deskripsi tokoh utama: ${$('deskripsi').value}. Durasi ${$('durasi').value} detik, ${$('jumlah').value} adegan. Awali hook kuat 3 detik, lanjutkan pengenalan, konflik, klimaks, dan ending menyentuh. Sertakan narasi per adegan, subtitle singkat, serta prompt visual yang menjaga konsistensi karakter. Gaya visual: ${$('gaya').value}. Format vertikal 9:16.`;
+ $('prompt').textContent=p;
 }
-
-function salin(id){
-const teks=document.getElementById(id).textContent;
-if(!teks||teks.includes("belum dibuat")||teks.includes("muncul di sini")){
-alert("Buat cerita terlebih dahulu!");
-return;
+function generateCerita(){
+ const a=$('tokoh').value.trim()||'Pak Budi', b=$('tokoh2').value.trim()||'Andi';
+ const tema=$('tema').value.trim()||'kasih sayang keluarga';
+ const variants=[
+  `Judul: ${$('judul').value.trim()||'Hal yang Tidak Pernah Diceritakan Ayah'}\\nDalam perjalanan pulang, ${b} bertanya apakah ${a} tidak pernah merasa lelah. ${a} hanya tersenyum dan berkata bahwa semua baik-baik saja.\\nHari demi hari, ${b} melihat ${a} selalu mendahulukan kebutuhan keluarga daripada keinginannya sendiri.\\nSuatu hari, ${b} memahami bahwa di balik sikap tenang itu ada perjuangan panjang yang tidak pernah diceritakan.\\n${b} kemudian menghampiri ${a}, mengucapkan terima kasih, dan berjanji akan lebih menghargai setiap pengorbanannya.\\nMalam itu mereka makan bersama. Bagi ${a}, kebersamaan sederhana itu terasa sangat berharga.`,
+  `Judul: ${$('judul').value.trim()||'Ayah Selalu Bilang Sudah Makan'}\\nSetiap malam, ${b} bertanya apakah ${a} sudah makan. ${a} selalu menjawab sudah sambil tersenyum.\\n${b} belum memahami bahwa ${a} sering mengutamakan kebutuhan anaknya.\\nSuatu malam, ${b} melihat ${a} pulang dalam keadaan lelah setelah bekerja seharian.\\nUntuk pertama kalinya, ${b} menyiapkan makanan dan mengajak ${a} duduk bersama.\\n${a} terdiam haru. Ia sadar bahwa perhatian kecil dari anaknya adalah hadiah yang sangat berarti.`
+ ];
+ $('cerita').value=variants[Math.floor(Math.random()*variants.length)];
+ $('status').textContent='Cerita otomatis dibuat. Tekan PECAH JADI ADEGAN untuk melanjutkan.';
 }
-navigator.clipboard.writeText(teks).then(
-()=>alert("Berhasil disalin!"),
-()=>alert("Gagal menyalin. Silakan salin manual.")
-);
+function isiContoh(){
+ $('cerita').value='Judul: Ayah Selalu Bilang Sudah Makan\nSetiap malam, Andi bertanya apakah ayahnya sudah makan. Pak Budi selalu tersenyum dan menjawab sudah.\nAndi tidak tahu bahwa ayahnya sering mendahulukan kebutuhan sekolah dan makan anaknya.\nSuatu malam, Andi melihat ayahnya pulang dengan lelah setelah bekerja seharian.\nAndi lalu menyiapkan makanan sederhana dan mengajak ayahnya makan bersama.\nPak Budi terdiam haru. Malam itu, ia merasa perjuangannya tidak sia-sia.';
 }
-
+function cleanText(t){return t.replace(/\r/g,'').trim()}
+function pecahCerita(){
+ const raw=cleanText($('cerita').value);
+ if(!raw){$('status').textContent='Masukkan cerita terlebih dahulu.';return}
+ const lines=raw.split('\n').map(x=>x.trim()).filter(Boolean);
+ let title=$('judul').value.trim();
+ if(!title && /^judul\s*:/i.test(lines[0])) title=lines.shift().replace(/^judul\s*:/i,'').trim();
+ if(title) $('judul').value=title;
+ const body=lines.join(' ').replace(/([.!?])\s+/g,'$1|').split('|').map(x=>x.trim()).filter(x=>x.length>0);
+ const count=Number($('jumlahImport').value);
+ scenes=Array.from({length:count},()=>[]);
+ body.forEach((sentence,i)=>scenes[Math.min(count-1,Math.floor(i*count/Math.max(body.length,1)))].push(sentence));
+ scenes=scenes.map(a=>a.join(' ').trim()).filter(Boolean);
+ if(!scenes.length){$('status').textContent='Cerita belum dapat dibagi. Periksa teks.';return}
+ renderScenes();buatSubtitle();renderOutputs();
+ $('status').textContent=`Berhasil: ${scenes.length} adegan dibuat. Kamu dapat mengedit teks adegan di bawah storyboard.`;
+}
+function renderScenes(){
+ $('storyboard').innerHTML='';
+ scenes.forEach((s,i)=>{
+  const box=document.createElement('div');box.className='scene';
+  const title=document.createElement('b');title.textContent=`ADEGAN ${i+1}`;
+  const area=document.createElement('textarea');area.value=s;area.setAttribute('aria-label',`Teks adegan ${i+1}`);
+  area.addEventListener('input',()=>{scenes[i]=area.value;renderOutputs();});
+  box.append(title,area);$('storyboard').append(box);
+ });
+}
+function renderOutputs(){
+ const desc=$('deskripsi').value,style=$('gaya').value;
+ $('visual').textContent=scenes.map((s,i)=>`ADEGAN ${i+1}\n${style}, vertical 9:16. Tokoh utama konsisten: ${desc}. Gambarkan adegan: ${s}. Ekspresi alami, komposisi sinematik, detail realistis.`).join('\n\n');
+ $('narasi').textContent=scenes.join('\n\n');
+}
+function buatSubtitle(){
+ if(!scenes.length){$('subtitleEditor').innerHTML='<p class="muted">Proses cerita terlebih dahulu.</p>';return}
+ $('subtitleEditor').innerHTML='';
+ scenes.forEach((s,i)=>{
+  const label=document.createElement('label');label.textContent=`Subtitle adegan ${i+1}`;
+  const area=document.createElement('textarea');area.value=s;area.id=`sub${i}`;
+  $('subtitleEditor').append(label,area);
+ });
+ $('subtitle').textContent=subtitleText();
+}
+function subtitleText(){
+ return scenes.map((s,i)=>`[ADEGAN ${i+1}]\n${$('sub'+i)?.value??s}`).join('\n\n');
+}
+function salinSubtitle(){
+ if(!scenes.length){alert('Belum ada subtitle.');return}
+ $('subtitle').textContent=subtitleText();copyText($('subtitle').textContent);
+}
+function salin(id){const el=$(id);if(!el){return}copyText(el.innerText||el.value)}
+function copyText(t){
+ if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(()=>alert('Berhasil disalin.')).catch(()=>fallbackCopy(t))}
+ else fallbackCopy(t);
+}
+function fallbackCopy(t){
+ const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();
+ try{document.execCommand('copy');alert('Berhasil disalin.')}catch(e){alert('Tidak dapat menyalin otomatis. Tekan lama teks lalu pilih Salin.')}
+ a.remove();
+}
 function salinSemua(){
-if(!proyek){alert("Buat cerita terlebih dahulu!");return}
-const semua=
-"SHORTS AI STUDIO 3.0\n\n"+proyek.judul+
-"\n\nNASKAH\n"+proyek.naskah+
-"\n\nSTORYBOARD\n"+proyek.board+
-"\n\nPROMPT VISUAL\n"+proyek.visual+
-"\n\nNARASI\n"+proyek.narasi+
-"\n\nSUBTITLE\n"+proyek.subtitle+
-"\n\nPROMPT CHATGPT\n"+buatPrompt();
-navigator.clipboard.writeText(semua).then(
-()=>alert("Semua hasil berhasil disalin!"),
-()=>alert("Gagal menyalin.")
-);
+ const all=`SHORTS AI STUDIO 4.0\nJUDUL: ${$('judul').value}\n\nSTORYBOARD:\n${scenes.map((s,i)=>`ADEGAN ${i+1}\n${s}`).join('\n\n')}\n\nSUBTITLE:\n${scenes.map((s,i)=>`ADEGAN ${i+1}\n${$('sub'+i)?.value??s}`).join('\n\n')}\n\nPROMPT VISUAL:\n${$('visual').textContent}\n\nNARASI:\n${$('narasi').textContent}`;
+ copyText(all);
 }
-
 function unduh(){
-if(!proyek){alert("Buat cerita terlebih dahulu!");return}
-const isi="SHORTS AI STUDIO 3.0\n\n"+proyek.judul+
-"\n\nNASKAH\n"+proyek.naskah+
-"\n\nSTORYBOARD\n"+proyek.board+
-"\n\nPROMPT VISUAL\n"+proyek.visual+
-"\n\nNARASI\n"+proyek.narasi+
-"\n\nSUBTITLE\n"+proyek.subtitle+
-"\n\nPROMPT CHATGPT\n"+buatPrompt();
-
-const blob=new Blob([isi],{type:"text/plain;charset=utf-8"});
-const url=URL.createObjectURL(blob);
-const a=document.createElement("a");
-a.href=url;
-a.download="shorts-ai-studio-v3.txt";
-a.click();
-URL.revokeObjectURL(url);
+ const all=`SHORTS AI STUDIO 4.0\nJUDUL: ${$('judul').value}\nTEMA: ${$('tema').value}\n\nSTORYBOARD:\n${scenes.map((s,i)=>`ADEGAN ${i+1}\n${s}`).join('\n\n')}\n\nSUBTITLE:\n${scenes.map((s,i)=>`ADEGAN ${i+1}\n${$('sub'+i)?.value??s}`).join('\n\n')}\n\nPROMPT VISUAL:\n${$('visual').textContent}\n\nNARASI:\n${$('narasi').textContent}\n\nPROMPT CHATGPT:\n${$('prompt').textContent}`;
+ const blob=new Blob([all],{type:'text/plain;charset=utf-8'}),url=URL.createObjectURL(blob);
+ const a=document.createElement('a');a.href=url;a.download='shorts-ai-studio-v4-project.txt';a.click();URL.revokeObjectURL(url);
 }
-
 function resetApp(){
-if(!confirm("Reset semua hasil?"))return;
-proyek=null;
-["naskah","storyboard","visual","narasi","subtitle","prompt"].forEach(id=>{
-tampilkan(id,"Hasil belum dibuat.");
-});
+ if(!confirm('Hapus hasil proyek saat ini?'))return;
+ scenes=[];$('cerita').value='';$('judul').value='';$('storyboard').textContent='Storyboard akan muncul di sini.';
+ $('subtitleEditor').innerHTML='<p class="muted">Proses cerita terlebih dahulu.</p>';
+ ['subtitle','visual','narasi'].forEach(id=>$(id).textContent='');
+ $('status').textContent='Proyek direset.';
 }
 </script>
 </body>
