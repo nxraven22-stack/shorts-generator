@@ -1,1 +1,113 @@
  INDEX.HTML
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shorts AI Studio</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101827;color:white;font-family:Arial,sans-serif;padding:20px}
+.container{max-width:650px;margin:auto}
+h1{color:#60a5fa;text-align:center}
+p{text-align:center;color:#cbd5e1}
+.panel{background:#1e293b;padding:20px;border-radius:14px;margin-top:20px}
+label{display:block;margin:15px 0 7px}
+input,select,button,textarea{width:100%;padding:13px;border-radius:8px;border:0;font-size:15px}
+input,select,textarea{background:#334155;color:white}
+button{background:#2563eb;color:white;font-weight:bold;margin-top:15px;cursor:pointer}
+button.copy{background:#0f766e}
+.output{white-space:pre-wrap;line-height:1.7;color:#e2e8f0}
+.small{font-size:12px;color:#94a3b8}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>🎬 SHORTS AI STUDIO</h1>
+<p>Generator cerita YouTube Shorts</p>
+
+<div class="panel">
+<label>Tema cerita</label>
+<input id="tema" value="Pengorbanan seorang ayah">
+
+<label>Judul video</label>
+<input id="judul" value="Ayah Selalu Bilang Sudah Makan">
+
+<label>Durasi video</label>
+<select id="durasi">
+<option>60 detik</option>
+<option>45 detik</option>
+<option>30 detik</option>
+</select>
+
+<label>Jumlah adegan</label>
+<select id="adegan">
+<option>5</option>
+<option>4</option>
+<option>6</option>
+</select>
+
+<button onclick="buatCerita()">BUAT NASKAH VIDEO</button>
+</div>
+
+<div class="panel">
+<h3>📖 HASIL CERITA</h3>
+<div id="hasil" class="output">Hasil cerita akan muncul di sini.</div>
+<button class="copy" onclick="salin()">SALIN HASIL</button>
+</div>
+
+<p class="small">Shorts AI Studio - Versi 1.0</p>
+</div>
+
+<script>
+function buatCerita(){
+const tema=document.getElementById("tema").value;
+const judul=document.getElementById("judul").value;
+const durasi=document.getElementById("durasi").value;
+const jumlah=Number(document.getElementById("adegan").value);
+
+if(!tema.trim()||!judul.trim()){
+alert("Isi tema dan judul terlebih dahulu!");
+return;
+}
+
+const adegan=[
+["HOOK","Pernahkah kamu tahu, bahwa seseorang bisa menyembunyikan kesedihannya hanya demi kebahagiaan anaknya?"],
+["PERKENALAN","Setiap hari, seorang ayah bekerja keras demi memberikan kehidupan yang lebih baik untuk keluarganya."],
+["KONFLIK","Suatu hari, anaknya bertanya, 'Ayah sudah makan?' Ayah menjawab, 'Sudah, Nak.' Padahal ia masih memikirkan kebutuhan anaknya."],
+["KLIMAKS","Bertahun-tahun kemudian, sang anak mulai memahami betapa besar perjuangan ayah yang selama ini tidak pernah diceritakan."],
+["ENDING","Kini ia mengerti, cinta seorang ayah tidak selalu diucapkan. Terkadang cinta itu hadir dalam setiap perjuangan. Jangan menunggu terlambat untuk mengucapkan terima kasih kepada ayah."]
+];
+
+let hasil="JUDUL: "+judul+"\n";
+hasil+="TEMA: "+tema+"\n";
+hasil+="DURASI: "+durasi+"\n";
+hasil+="\n====================\n";
+
+for(let i=0;i<jumlah;i++){
+let a=adegan[i%adegan.length];
+hasil+="\nADEGAN "+(i+1)+" - "+a[0]+"\n";
+hasil+=a[1]+"\n";
+hasil+="Visual: Film sinematik Indonesia, realistis, ekspresi natural, format vertikal 9:16.\n";
+hasil+="Prompt AI: "+tema+", suasana emosional, cinematic lighting, ultra realistic.\n";
+hasil+="--------------------\n";
+}
+
+hasil+="\nPESAN MORAL:\nHargai perjuangan orang tua selagi masih ada kesempatan.";
+hasil+="\n\nHASHTAG:\n#CeritaAyah #AnakDanAyah #ShortsIndonesia";
+
+document.getElementById("hasil").textContent=hasil;
+}
+
+function salin(){
+const teks=document.getElementById("hasil").textContent;
+if(navigator.clipboard){
+navigator.clipboard.writeText(teks).then(()=>alert("Hasil berhasil disalin!")).catch(()=>alert("Silakan salin teks secara manual."));
+}else{
+alert("Silakan salin teks secara manual.");
+}
+}
+</script>
+</body>
+</html>
