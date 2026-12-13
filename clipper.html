@@ -1,0 +1,113 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Video Clipper AI Studio</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101321;color:white;font-family:Arial,sans-serif;padding:20px}
+main{max-width:650px;margin:auto}
+h1{color:#8c9eff;text-align:center}
+.card{background:#1c2235;padding:18px;border-radius:14px;margin:16px 0}
+input,select,button{width:100%;padding:13px;margin:8px 0;border-radius:9px;border:0}
+button{background:#6578ff;color:white;font-weight:bold}
+video{width:100%;margin-top:12px;border-radius:10px}
+.muted{color:#b7bfd4;font-size:13px}
+</style>
+</head>
+<body>
+<main>
+<h1>🎬 VIDEO CLIPPER AI</h1>
+<p style="text-align:center">Video Clipper AI Studio V1.0</p>
+
+<div class="card">
+<h3>1. Pilih sumber video</h3>
+<select id="source" onchange="changeSource()">
+<option value="upload">Upload dari galeri HP</option>
+<option value="youtube">Tautan YouTube</option>
+</select>
+<input type="file" id="file" accept="video/*">
+<input type="url" id="youtube" placeholder="Tempel tautan YouTube" style="display:none">
+<p class="muted">Video YouTube memerlukan file video yang kamu miliki atau berhak gunakan untuk diproses.</p>
+<video id="preview" controls style="display:none"></video>
+</div>
+
+<div class="card">
+<h3>2. Pengaturan klip</h3>
+<label>Durasi setiap klip</label>
+<select id="duration">
+<option value="15">15 detik</option>
+<option value="30" selected>30 detik</option>
+<option value="45">45 detik</option>
+<option value="60">60 detik</option>
+</select>
+<label>Format video</label>
+<select id="format">
+<option value="9:16">Vertikal 9:16</option>
+<option value="16:9">Horizontal 16:9</option>
+</select>
+<button onclick="prepareClips()">Buat pembagian klip</button>
+<div id="result"></div>
+</div>
+
+<div class="card">
+<h3>3. Status aplikasi</h3>
+<p id="status">Menunggu video dipilih.</p>
+</div>
+</main>
+<script>
+const file=document.getElementById('file');
+const preview=document.getElementById('preview');
+let videoURL=null;
+
+function changeSource(){
+ const upload=document.getElementById('source').value==='upload';
+ file.style.display=upload?'block':'none';
+ document.getElementById('youtube').style.display=upload?'none':'block';
+}
+
+file.addEventListener('change',()=>{
+ if(!file.files[0])return;
+ if(videoURL)URL.revokeObjectURL(videoURL);
+ videoURL=URL.createObjectURL(file.files[0]);
+ preview.src=videoURL;
+ preview.style.display='block';
+ document.getElementById('status').textContent='Video berhasil dipilih.';
+});
+
+function prepareClips(){
+ const selected=file.files[0];
+ const source=document.getElementById('source').value;
+ if(source==='youtube'){
+ document.getElementById('status').textContent=
+ 'Tautan diterima. Untuk memproses, gunakan file video yang sah dan dapat diakses.';
+ return;
+ }
+ if(!selected){
+ alert('Silakan pilih video terlebih dahulu.');
+ return;
+ }
+ const seconds=Number(document.getElementById('duration').value);
+ const video=document.createElement('video');
+ video.preload='metadata';
+ video.onloadedmetadata=()=>{
+ const total=Math.floor(video.duration);
+ let html='<h3>Rencana pembagian klip</h3>';
+ let count=0;
+ for(let start=0;start<total;start+=seconds){
+ count++;
+ const end=Math.min(start+seconds,total);
+ html+=`<p>Klip ${count}: ${start}s – ${end}s</p>`;
+ }
+ document.getElementById('result').innerHTML=html;
+ document.getElementById('status').textContent=
+ count+' bagian berhasil direncanakan. Ekspor video belum tersedia di V1.0 tahap awal.';
+ URL.revokeObjectURL(video.src);
+ };
+ video.src=URL.createObjectURL(selected);
+}
+</script>
+</body>
+</html>
