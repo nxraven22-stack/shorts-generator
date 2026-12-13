@@ -1,199 +1,32 @@
-<!DOCTYPE html>
-<html lang="id">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#101827">
-<title>Shorts AI Studio 4.0</title>
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b1220"><title>Shorts AI Studio 5.0</title>
 <style>
-*{box-sizing:border-box}body{margin:0;padding:14px;background:#101827;color:#f8fafc;font-family:Arial,sans-serif}
-.app{max-width:760px;margin:auto}header{text-align:center;padding:18px 5px}
-header h1{color:#60a5fa;margin:10px 0}header p,.muted,small{color:#94a3b8;font-size:12px}
-.tag{display:inline-block;background:#183b62;color:#bfdbfe;border-radius:20px;padding:7px 12px;font-size:11px}
-.card{background:#1e293b;border:1px solid #334155;border-radius:13px;padding:15px;margin:13px 0}
-h2{font-size:17px;color:#93c5fd;margin:0 0 12px}h3{font-size:14px;color:#bfdbfe}
-label{display:block;font-size:13px;margin:12px 0 6px;color:#cbd5e1}
-input,select,textarea{width:100%;padding:12px;background:#0f172a;color:white;border:1px solid #475569;border-radius:8px;font-size:14px}
-textarea{min-height:95px;resize:vertical;line-height:1.5}
-button{width:100%;;border:0;border-radius:9px;padding:12px;margin-top:10px;font-weight:bold;color:white;background:#2563eb;font-size:14px}
-.green{background:#0f766e}.purple{background:#7c3aed}.gray{background:#334155}.orange{background:#b45309}
-.output{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.65;font-size:13px;color:#e2e8f0}
-.scene{background:#0f172a;padding:12px;border-radius:9px;margin:10px 0;border:1px solid #334155}
-.scene b{color:#60a5fa}.row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-footer{text-align:center;color:#64748b;font-size:11px;padding:20px}
-@media(max-width:420px){.row{grid-template-columns:1fr}}
-</style>
-</head>
-<body>
-<div class="app">
-<header>
-<span class="tag">CREATOR TOOL V4.0</span>
-<h1>🎬 SHORTS AI STUDIO</h1>
-<p>Story Import • Auto Scene Split • Subtitle Studio</p>
-</header>
-
-<div class="card">
-<h2>⚙️ 1. PENGATURAN PROYEK</h2>
-<label>Tema cerita</label><input id="tema" value="Pengorbanan seorang ayah">
-<label>Judul video</label><input id="judul" placeholder="Contoh: Ayah Selalu Bilang Sudah Makan">
-<label>Nama karakter utama</label><input id="tokoh" value="Pak Budi">
-<label>Nama karakter kedua</label><input id="tokoh2" value="Andi">
-<label>Deskripsi karakter utama</label><textarea id="deskripsi">Pria Indonesia sekitar 45 tahun, rambut hitam pendek, wajah sederhana, pakaian pekerja harian.</textarea>
-<label>Gaya visual</label>
-<select id="gaya"><option>Cinematic emotional storytelling, ultra realistic, film Indonesia</option><option>Realistic documentary photography, natural lighting</option><option>3D animated family film, warm cinematic lighting</option></select>
-<label>Durasi target</label><select id="durasi"><option value="60">60 detik</option><option value="45">45 detik</option><option value="30">30 detik</option></select>
-<label>Jumlah adegan</label><select id="jumlah"><option value="5">5 adegan</option><option value="4">4 adegan</option><option value="6">6 adegan</option></select>
-<button onclick="buatPrompt()">🤖 BUAT PROMPT CHATGPT</button>
-<div id="prompt" class="output muted">Prompt ChatGPT akan tampil di sini.</div>
-<button class="purple" onclick="salin('prompt')">SALIN PROMPT CHATGPT</button>
-</div>
-
-<div class="card">
-<h2>📥 2. STORY IMPORT</h2>
-<p class="muted">Tempel naskah atau cerita dari ChatGPT. Aplikasi akan membaginya menjadi adegan berdasarkan kalimat.</p>
-<label>Tempel judul dan naskah cerita</label>
-<textarea id="cerita" placeholder="Tempel cerita lengkap di sini..."></textarea>
-<button class="purple" onclick="generateCerita()">✨ GENERATE CERITA OTOMATIS</button>
-<div class="row">
-<button class="green" onclick="pecahCerita()">✂️ PECAH JADI ADEGAN</button>
-<button class="gray" onclick="isiContoh()">ISI CONTOH CERITA</button>
-</div>
-<label>Jumlah adegan yang diinginkan</label>
-<select id="jumlahImport"><option value="5">5 adegan</option><option value="4">4 adegan</option><option value="6">6 adegan</option></select>
-<div id="status" class="muted">Belum ada cerita yang diproses.</div>
-</div>
-
-<div class="card">
-<h2>🎞️ 3. STORYBOARD & EDIT ADEGAN</h2>
-<div id="storyboard" class="output">Storyboard akan muncul di sini.</div>
-<button class="green" onclick="salin('storyboard')">SALIN STORYBOARD</button>
-</div>
-
-<div class="card">
-<h2>💬 4. SUBTITLE STUDIO</h2>
-<p class="muted">Subtitle dibuat dari teks tiap adegan. Kamu bisa mengeditnya sebelum menyalin.</p>
-<div id="subtitleEditor"><p class="muted">Proses cerita terlebih dahulu.</p></div>
-<button class="green" onclick="buatSubtitle()">🔄 PERBARUI SUBTITLE</button>
-<button class="purple" onclick="salinSubtitle()">SALIN SEMUA SUBTITLE</button>
-<div id="subtitle" class="output"></div>
-</div>
-
-<div class="card">
-<h2>🎨 5. PROMPT VISUAL AI</h2>
-<div id="visual" class="output">Prompt gambar akan muncul di sini.</div>
-<button class="green" onclick="salin('visual')">SALIN PROMPT VISUAL</button>
-</div>
-
-<div class="card">
-<h2>🎙️ 6. NASKAH NARATOR</h2>
-<div id="narasi" class="output">Narasi akan muncul di sini.</div>
-<button class="green" onclick="salin('narasi')">SALIN NARASI</button>
-</div>
-
-<div class="card">
-<h2>📦 7. EKSPOR PROYEK</h2>
-<button class="green" onclick="salinSemua()">SALIN SEMUA HASIL</button>
-<button class="gray" onclick="unduh()">⬇️ DOWNLOAD PROYEK TXT</button>
-<button class="orange" onclick="resetApp()">RESET PROYEK</button>
-</div>
-<footer>SHORTS AI STUDIO VERSION 4.0 • Story Import & Subtitle Studio</footer>
-</div>
-
+*{box-sizing:border-box}body{margin:0;padding:14px;background:#0b1220;color:#f1f5f9;font-family:Arial,sans-serif}.wrap{max-width:820px;margin:auto}header{text-align:center;padding:20px}h1{color:#bfdbfe}h2{font-size:17px;color:#bfdbfe;margin-top:0}.muted,small{color:#9aabc2;font-size:13px}.card{background:#152238;border:1px solid #2a3b55;border-radius:14px;padding:15px;margin:13px 0}label{display:block;font-size:13px;margin:11px 0 6px;color:#cbd5e1}input,textarea,select{width:100%;padding:12px;border-radius:8px;border:1px solid #40516b;background:#0c1728;color:white;font:inherit}textarea{min-height:90px;line-height:1.5}button{width:100%;padding:12px;margin-top:9px;border:0;border-radius:9px;background:#2563eb;color:white;font-weight:bold}.alt{background:#334155}.green{background:#0f766e}.purple{background:#6d28d9}.grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.tile{padding:12px;background:#0c1728;border:1px solid #2a3b55;border-radius:9px}.tile b{display:block;color:#dbeafe;font-size:14px}.tile span,.status{font-size:12px;color:#9aabc2}.scene{background:#0c1728;border:1px solid #2a3b55;border-radius:9px;padding:10px;margin:9px 0}.scene b{color:#93c5fd}.out{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px;line-height:1.6}.note{font-size:12px;color:#fcd34d;background:#42200666;padding:10px;border-radius:8px;line-height:1.5}footer{text-align:center;color:#64748b;font-size:11px;padding:20px}@media(max-width:440px){.grid{grid-template-columns:1fr}}
+</style></head><body><main class="wrap">
+<header><div style="color:#93c5fd;font-size:12px;letter-spacing:2px">ALL-IN-ONE CREATOR WORKSPACE</div><h1>🎬 SHORTS AI STUDIO</h1><b>VERSION 5.0 • DEVELOPMENT</b><p class="muted">Dari ide cerita hingga paket produksi Shorts.</p></header>
+<section class="card"><h2>🏠 Dashboard Produksi</h2><div class="grid">
+<div class="tile"><b>✍️ Story Generator</b><span>Ide, hook, naskah</span></div><div class="tile"><b>🖼️ Image Studio</b><span>Prompt gambar adegan</span></div><div class="tile"><b>🧑 Character Studio</b><span>Konsistensi karakter</span></div><div class="tile"><b>🎙️ Voice Studio</b><span>Naskah narator</span></div><div class="tile"><b>🎞️ Video Production</b><span>Prompt klip video</span></div><div class="tile"><b>💬 Subtitle & Export</b><span>Subtitle dan paket TXT</span></div></div>
+<p class="note">Tahap awal V5.0 menyiapkan dashboard dan paket produksi. Pembuatan gambar, suara, dan video sungguhan memerlukan integrasi layanan AI/API pada tahap berikutnya.</p></section>
+<section class="card"><h2>1. Pengaturan Proyek</h2><label>Judul Shorts</label><input id="title" value="Ayah Selalu Bilang Sudah Makan"><label>Tema</label><input id="theme" value="Pengorbanan seorang ayah"><div class="grid"><div><label>Tokoh utama</label><input id="hero" value="Pak Budi"></div><div><label>Tokoh kedua</label><input id="other" value="Andi"></div></div><label>Deskripsi karakter utama</label><textarea id="character">Pria Indonesia sekitar 45 tahun, rambut hitam pendek, wajah sederhana, pakaian pekerja harian. Pertahankan ciri visual yang sama di semua adegan.</textarea><label>Gaya visual</label><select id="style"><option>Cinematic emotional storytelling, ultra realistic, Indonesian film</option><option>Realistic documentary, natural lighting</option><option>Warm 3D animated family film</option></select><div class="grid"><div><label>Durasi</label><select id="duration"><option>60 detik</option><option>45 detik</option><option>30 detik</option></select></div><div><label>Jumlah adegan</label><select id="count"><option value="5">5 adegan</option><option value="4">4 adegan</option><option value="6">6 adegan</option></select></div></div></section>
+<section class="card"><h2>2. Story Generator</h2><button onclick="makeStory()">✨ GENERATE CERITA</button><label>Naskah cerita (bisa diedit)</label><textarea id="story" placeholder="Cerita akan muncul di sini..."></textarea><button class="alt" onclick="splitStory()">✂️ BAGI MENJADI ADEGAN</button><div id="storyStatus" class="status">Belum ada cerita diproses.</div></section>
+<section class="card"><h2>3. Storyboard & Character Consistency</h2><div id="scenes" class="out">Storyboard belum dibuat.</div><button class="green" onclick="copy('scenes')">SALIN STORYBOARD</button></section>
+<section class="card"><h2>4. Image Studio — Prompt Gambar</h2><div id="images" class="out">Prompt gambar tampil setelah storyboard dibuat.</div><button class="green" onclick="copy('images')">SALIN PROMPT GAMBAR</button></section>
+<section class="card"><h2>5. Voice Studio — Naskah Narator</h2><label>Gaya pembacaan</label><select id="voice"><option>Hangat, emosional, natural</option><option>Tenang dan reflektif</option><option>Tegas dan penuh semangat</option></select><div id="voiceText" class="out">Naskah narator tampil setelah storyboard dibuat.</div><button class="green" onclick="copy('voiceText')">SALIN NASKAH VOICE-OVER</button></section>
+<section class="card"><h2>6. Video Production — Prompt Klip</h2><div id="videos" class="out">Prompt klip tampil setelah storyboard dibuat.</div><button class="green" onclick="copy('videos')">SALIN PROMPT VIDEO</button></section>
+<section class="card"><h2>7. Subtitle & Export Studio</h2><div id="subs"><p class="muted">Subtitle tampil setelah storyboard dibuat.</p></div><button class="alt" onclick="refreshSubs()">PERBARUI SUBTITLE</button><div id="subText" class="out"></div><button class="green" onclick="copySub()">SALIN SEMUA SUBTITLE</button><button class="purple" onclick="exportPack()">⬇️ DOWNLOAD PAKET PRODUKSI TXT</button><div id="exportStatus" class="status"></div></section>
+<section class="card"><h2>8. Integrasi AI — Tahap Berikutnya</h2><div class="grid"><div class="tile"><b>Image API</b><span>Belum dihubungkan</span></div><div class="tile"><b>Text-to-Speech API</b><span>Belum dihubungkan</span></div><div class="tile"><b>Video Generation API</b><span>Belum dihubungkan</span></div><div class="tile"><b>Rendering MP4</b><span>Belum dihubungkan</span></div></div><p class="note">Jangan menaruh API key rahasia di HTML publik atau repository GitHub. Kita siapkan backend aman sebelum integrasi.</p></section>
+<footer>SHORTS AI STUDIO 5.0 • DEVELOPMENT BRANCH • V4.0 MAIN TETAP TERPISAH</footer></main>
 <script>
-let scenes=[];
-const $=id=>document.getElementById(id);
-function buatPrompt(){
- const p=`Bertindaklah sebagai penulis YouTube Shorts profesional. Buat cerita orisinal berbahasa Indonesia dengan tema: ${$('tema').value}. Judul: ${$('judul').value||'buat judul menarik otomatis'}. Tokoh: ${$('tokoh').value} dan ${$('tokoh2').value}. Deskripsi tokoh utama: ${$('deskripsi').value}. Durasi ${$('durasi').value} detik, ${$('jumlah').value} adegan. Awali hook kuat 3 detik, lanjutkan pengenalan, konflik, klimaks, dan ending menyentuh. Sertakan narasi per adegan, subtitle singkat, serta prompt visual yang menjaga konsistensi karakter. Gaya visual: ${$('gaya').value}. Format vertikal 9:16.`;
- $('prompt').textContent=p;
-}
-function generateCerita(){
- const a=$('tokoh').value.trim()||'Pak Budi', b=$('tokoh2').value.trim()||'Andi';
- const tema=$('tema').value.trim()||'kasih sayang keluarga';
- const variants=[
-  `Judul: ${$('judul').value.trim()||'Hal yang Tidak Pernah Diceritakan Ayah'}\\nDalam perjalanan pulang, ${b} bertanya apakah ${a} tidak pernah merasa lelah. ${a} hanya tersenyum dan berkata bahwa semua baik-baik saja.\\nHari demi hari, ${b} melihat ${a} selalu mendahulukan kebutuhan keluarga daripada keinginannya sendiri.\\nSuatu hari, ${b} memahami bahwa di balik sikap tenang itu ada perjuangan panjang yang tidak pernah diceritakan.\\n${b} kemudian menghampiri ${a}, mengucapkan terima kasih, dan berjanji akan lebih menghargai setiap pengorbanannya.\\nMalam itu mereka makan bersama. Bagi ${a}, kebersamaan sederhana itu terasa sangat berharga.`,
-  `Judul: ${$('judul').value.trim()||'Ayah Selalu Bilang Sudah Makan'}\\nSetiap malam, ${b} bertanya apakah ${a} sudah makan. ${a} selalu menjawab sudah sambil tersenyum.\\n${b} belum memahami bahwa ${a} sering mengutamakan kebutuhan anaknya.\\nSuatu malam, ${b} melihat ${a} pulang dalam keadaan lelah setelah bekerja seharian.\\nUntuk pertama kalinya, ${b} menyiapkan makanan dan mengajak ${a} duduk bersama.\\n${a} terdiam haru. Ia sadar bahwa perhatian kecil dari anaknya adalah hadiah yang sangat berarti.`
- ];
- $('cerita').value=variants[Math.floor(Math.random()*variants.length)];
- $('status').textContent='Cerita otomatis dibuat. Tekan PECAH JADI ADEGAN untuk melanjutkan.';
-}
-function isiContoh(){
- $('cerita').value='Judul: Ayah Selalu Bilang Sudah Makan\nSetiap malam, Andi bertanya apakah ayahnya sudah makan. Pak Budi selalu tersenyum dan menjawab sudah.\nAndi tidak tahu bahwa ayahnya sering mendahulukan kebutuhan sekolah dan makan anaknya.\nSuatu malam, Andi melihat ayahnya pulang dengan lelah setelah bekerja seharian.\nAndi lalu menyiapkan makanan sederhana dan mengajak ayahnya makan bersama.\nPak Budi terdiam haru. Malam itu, ia merasa perjuangannya tidak sia-sia.';
-}
-function cleanText(t){return t.replace(/\r/g,'').trim()}
-function pecahCerita(){
- const raw=cleanText($('cerita').value);
- if(!raw){$('status').textContent='Masukkan cerita terlebih dahulu.';return}
- const lines=raw.split('\n').map(x=>x.trim()).filter(Boolean);
- let title=$('judul').value.trim();
- if(!title && /^judul\s*:/i.test(lines[0])) title=lines.shift().replace(/^judul\s*:/i,'').trim();
- if(title) $('judul').value=title;
- const body=lines.join(' ').replace(/([.!?])\s+/g,'$1|').split('|').map(x=>x.trim()).filter(x=>x.length>0);
- const count=Number($('jumlahImport').value);
- scenes=Array.from({length:count},()=>[]);
- body.forEach((sentence,i)=>scenes[Math.min(count-1,Math.floor(i*count/Math.max(body.length,1)))].push(sentence));
- scenes=scenes.map(a=>a.join(' ').trim()).filter(Boolean);
- if(!scenes.length){$('status').textContent='Cerita belum dapat dibagi. Periksa teks.';return}
- renderScenes();buatSubtitle();renderOutputs();
- $('status').textContent=`Berhasil: ${scenes.length} adegan dibuat. Kamu dapat mengedit teks adegan di bawah storyboard.`;
-}
-function renderScenes(){
- $('storyboard').innerHTML='';
- scenes.forEach((s,i)=>{
-  const box=document.createElement('div');box.className='scene';
-  const title=document.createElement('b');title.textContent=`ADEGAN ${i+1}`;
-  const area=document.createElement('textarea');area.value=s;area.setAttribute('aria-label',`Teks adegan ${i+1}`);
-  area.addEventListener('input',()=>{scenes[i]=area.value;renderOutputs();});
-  box.append(title,area);$('storyboard').append(box);
- });
-}
-function renderOutputs(){
- const desc=$('deskripsi').value,style=$('gaya').value;
- $('visual').textContent=scenes.map((s,i)=>`ADEGAN ${i+1}\n${style}, vertical 9:16. Tokoh utama konsisten: ${desc}. Gambarkan adegan: ${s}. Ekspresi alami, komposisi sinematik, detail realistis.`).join('\n\n');
- $('narasi').textContent=scenes.join('\n\n');
-}
-function buatSubtitle(){
- if(!scenes.length){$('subtitleEditor').innerHTML='<p class="muted">Proses cerita terlebih dahulu.</p>';return}
- $('subtitleEditor').innerHTML='';
- scenes.forEach((s,i)=>{
-  const label=document.createElement('label');label.textContent=`Subtitle adegan ${i+1}`;
-  const area=document.createElement('textarea');area.value=s;area.id=`sub${i}`;
-  $('subtitleEditor').append(label,area);
- });
- $('subtitle').textContent=subtitleText();
-}
-function subtitleText(){
- return scenes.map((s,i)=>`[ADEGAN ${i+1}]\n${$('sub'+i)?.value??s}`).join('\n\n');
-}
-function salinSubtitle(){
- if(!scenes.length){alert('Belum ada subtitle.');return}
- $('subtitle').textContent=subtitleText();copyText($('subtitle').textContent);
-}
-function salin(id){const el=$(id);if(!el){return}copyText(el.innerText||el.value)}
-function copyText(t){
- if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(()=>alert('Berhasil disalin.')).catch(()=>fallbackCopy(t))}
- else fallbackCopy(t);
-}
-function fallbackCopy(t){
- const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();
- try{document.execCommand('copy');alert('Berhasil disalin.')}catch(e){alert('Tidak dapat menyalin otomatis. Tekan lama teks lalu pilih Salin.')}
- a.remove();
-}
-function salinSemua(){
- const all=`SHORTS AI STUDIO 4.0\nJUDUL: ${$('judul').value}\n\nSTORYBOARD:\n${scenes.map((s,i)=>`ADEGAN ${i+1}\n${s}`).join('\n\n')}\n\nSUBTITLE:\n${scenes.map((s,i)=>`ADEGAN ${i+1}\n${$('sub'+i)?.value??s}`).join('\n\n')}\n\nPROMPT VISUAL:\n${$('visual').textContent}\n\nNARASI:\n${$('narasi').textContent}`;
- copyText(all);
-}
-function unduh(){
- const all=`SHORTS AI STUDIO 4.0\nJUDUL: ${$('judul').value}\nTEMA: ${$('tema').value}\n\nSTORYBOARD:\n${scenes.map((s,i)=>`ADEGAN ${i+1}\n${s}`).join('\n\n')}\n\nSUBTITLE:\n${scenes.map((s,i)=>`ADEGAN ${i+1}\n${$('sub'+i)?.value??s}`).join('\n\n')}\n\nPROMPT VISUAL:\n${$('visual').textContent}\n\nNARASI:\n${$('narasi').textContent}\n\nPROMPT CHATGPT:\n${$('prompt').textContent}`;
- const blob=new Blob([all],{type:'text/plain;charset=utf-8'}),url=URL.createObjectURL(blob);
- const a=document.createElement('a');a.href=url;a.download='shorts-ai-studio-v4-project.txt';a.click();URL.revokeObjectURL(url);
-}
-function resetApp(){
- if(!confirm('Hapus hasil proyek saat ini?'))return;
- scenes=[];$('cerita').value='';$('judul').value='';$('storyboard').textContent='Storyboard akan muncul di sini.';
- $('subtitleEditor').innerHTML='<p class="muted">Proses cerita terlebih dahulu.</p>';
- ['subtitle','visual','narasi'].forEach(id=>$(id).textContent='');
- $('status').textContent='Proyek direset.';
-}
-</script>
-</body>
-</html>
+let scenes=[];const $=id=>document.getElementById(id);
+function makeStory(){let h=$('hero').value||'Ayah',c=$('other').value||'Anak';$('story').value=`Judul: ${$('title').value}\n${c} sering melihat ${h} pulang dengan lelah, tetapi selalu menyambut keluarga dengan senyum.\nKetika ${c} bertanya apakah ${h} sudah makan, ${h} menjawab bahwa dirinya sudah makan.\nSuatu hari, ${c} menyadari bahwa ${h} selalu mendahulukan kebutuhan keluarga daripada dirinya sendiri.\n${c} lalu menyiapkan makanan sederhana dan mengajak ${h} duduk bersama.\n${h} terharu karena akhirnya ${c} memahami perjuangan dan kasih sayangnya.\nMereka menikmati makan malam bersama. ${c} belajar bahwa perhatian kecil bisa menjadi hadiah yang sangat berarti.`;$('storyStatus').textContent='Draf cerita dibuat. Edit jika perlu, lalu bagi menjadi adegan.'}
+function splitStory(){let raw=$('story').value.trim();if(!raw){$('storyStatus').textContent='Masukkan cerita terlebih dahulu.';return}let lines=raw.split(/\n+/).map(x=>x.trim()).filter(Boolean);if(lines[0]&&/^judul:/i.test(lines[0]))lines.shift();let sentences=lines.join(' ').replace(/([.!?])\s+/g,'$1|').split('|').map(x=>x.trim()).filter(x=>x&&!/^tema:/i.test(x));let n=Number($('count').value);scenes=Array.from({length:n},()=>[]);sentences.forEach((s,i)=>scenes[Math.min(n-1,Math.floor(i*n/Math.max(sentences.length,1)))].push(s));scenes=scenes.map(x=>x.join(' ').trim()).filter(Boolean);render();$('storyStatus').textContent=`Berhasil membuat ${scenes.length} adegan.`}
+function render(){let ch=$('character').value,st=$('style').value;$('scenes').innerHTML='';let img=[],vid=[];scenes.forEach((s,i)=>{let box=document.createElement('div');box.className='scene';let b=document.createElement('b');b.textContent='ADEGAN '+(i+1);let ta=document.createElement('textarea');ta.value=s;ta.addEventListener('input',()=>{scenes[i]=ta.value;updateNarration()});box.append(b,ta);$('scenes').append(box);img.push(`ADEGAN ${i+1}\n${st}, vertical 9:16. Karakter konsisten: ${ch}. Visualisasikan: ${s}. Ekspresi natural, komposisi sinematik.`);vid.push(`ADEGAN ${i+1}\nBuat klip vertikal 9:16 berdasarkan: ${s}\nKarakter: ${ch}\nGaya: ${st}\nGerakan kamera halus, gerak alami, tanpa teks tertanam.`)});$('images').textContent=img.join('\n\n');$('videos').textContent=vid.join('\n\n');updateNarration();renderSubs()}
+function updateNarration(){$('voiceText').textContent='Gaya pembacaan: '+$('voice').value+'\n\n'+scenes.join('\n\n')}
+function renderSubs(){$('subs').innerHTML='';scenes.forEach((s,i)=>{let l=document.createElement('label');l.textContent='Subtitle adegan '+(i+1);let t=document.createElement('textarea');t.id='sub'+i;t.value=s;$('subs').append(l,t)});refreshSubs()}
+function refreshSubs(){if(!scenes.length)return;$('subText').textContent=scenes.map((s,i)=>`[ADEGAN ${i+1}]\n${$('sub'+i)?.value??s}`).join('\n\n')}
+function copySub(){refreshSubs();copyText($('subText').textContent)}
+function copy(id){copyText($(id).innerText||$(id).value)}
+function copyText(t){if(!t||t.includes('belum dibuat')||t.includes('tampil setelah')){alert('Belum ada hasil.');return}if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(t).then(()=>alert('Berhasil disalin.')).catch(()=>fallback(t));else fallback(t)}
+function fallback(t){let a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();try{document.execCommand('copy');alert('Berhasil disalin.')}catch(e){alert('Silakan salin teks secara manual.')}a.remove()}
+function exportPack(){if(!scenes.length){alert('Buat storyboard dahulu.');return}refreshSubs();let t=`SHORTS AI STUDIO 5.0 — PAKET PRODUKSI\nJudul: ${$('title').value}\nTema: ${$('theme').value}\n\nSTORYBOARD:\n${scenes.map((s,i)=>`ADEGAN ${i+1}\n${s}`).join('\n\n')}\n\nPROMPT GAMBAR:\n${$('images').textContent}\n\nVOICE-OVER:\n${$('voiceText').textContent}\n\nPROMPT VIDEO:\n${$('videos').textContent}\n\nSUBTITLE:\n${$('subText').textContent}`;let u=URL.createObjectURL(new Blob([t],{type:'text/plain;charset=utf-8'}));let a=document.createElement('a');a.href=u;a.download='shorts-ai-studio-v5-production-pack.txt';a.click();URL.revokeObjectURL(u);$('exportStatus').textContent='Paket TXT disiapkan untuk diunduh.'}
+</script></body></html>
